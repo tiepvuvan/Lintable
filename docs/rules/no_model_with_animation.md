@@ -1,0 +1,51 @@
+# `no_model_with_animation`
+
+**No withAnimation in models or view models** · Architecture · default severity: warning
+
+An ObservableObject, @Observable type, Model, or ViewModel calls SwiftUI's withAnimation.
+
+## Rationale
+
+Animation is a presentation concern that belongs to the view, not to state mutations inside a model or view model. Calling `withAnimation` in a model couples domain logic to SwiftUI, breaks view-controlled animation curves and reduced-motion decisions, and makes model methods harder to reuse across views or test cleanly. Applies to any `ObservableObject`, `@Observable`, `*Model`, or `*ViewModel` type and its extensions, excluding `View`, `ViewModifier`, `DynamicProperty`, and `UIViewController` subclasses.
+
+## How to fix
+
+Mutate the model's state directly without `withAnimation`, and drive the animation from the SwiftUI view with `.animation(_:value:)` or `withAnimation` around the user action.
+
+## Reported
+
+```swift
+final class ConfigurationModel: ObservableObject {
+    @Published var isEnabled = false
+
+    func toggle() {
+        ↓withAnimation {
+            isEnabled.toggle()
+        }
+    }
+}
+```
+
+## Not reported
+
+```swift
+final class ConfigurationModel: ObservableObject {
+    @Published var isEnabled = false
+
+    func toggle() {
+        isEnabled.toggle()
+    }
+}
+
+struct ConfigurationScreen: View {
+    @ObservedObject var model: ConfigurationModel
+
+    var body: some View {
+        Button("Toggle") {
+            withAnimation {
+                model.toggle()
+            }
+        }
+    }
+}
+```

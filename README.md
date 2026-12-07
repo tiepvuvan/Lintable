@@ -16,10 +16,11 @@ shows but never enforces.
 
 Lintable runs next to SwiftLint, not instead of it.
 
-> **Status: 0.4.0.** The rules are
-> [`layout_lifecycle`](docs/rules/layout_lifecycle.md), four localization rules for
-> Swift code, eight for String Catalogs and one accessibility rule, and projects can
-> add their own ([docs/custom-rules.md](docs/custom-rules.md)).
+> **Status: 0.5.0.** The rules are
+> [`layout_lifecycle`](docs/rules/layout_lifecycle.md), three model/view-model
+> architecture rules, four localization rules for Swift code, eight for String
+> Catalogs and one accessibility rule, and projects can add their own
+> ([docs/custom-rules.md](docs/custom-rules.md)).
 > [Habitify](https://www.habitify.me) is the first project adopting them. The design
 > and build plan are in [docs/plan](docs/plan/README.md).
 
@@ -28,6 +29,9 @@ Lintable runs next to SwiftLint, not instead of it.
 | Rule | Checks |
 |---|---|
 | [`layout_lifecycle`](docs/rules/layout_lifecycle.md) | Views get geometry only during layout: `frame`, `bounds`, `center` or a layer's `position` are set in `layoutSubviews()` and its relatives, not in gesture handlers, callbacks or setters. |
+| [`no_model_task`](docs/rules/no_model_task.md) | Models and view models don't create unstructured `Task`s or store `Task` handles; async work is exposed as `async` methods driven by structured concurrency. |
+| [`no_model_with_animation`](docs/rules/no_model_with_animation.md) | Models and view models don't call `withAnimation`; animations stay in the view layer. |
+| [`no_model_swiftui_import`](docs/rules/no_model_swiftui_import.md) | Pure model and view model files don't import `SwiftUI`. |
 | [`hardcoded_ui_text`](docs/rules/hardcoded_ui_text.md) | A string literal reaches UI text without being localized. |
 | [`english_plural_logic`](docs/rules/english_plural_logic.md) | Code picks a singular or plural word by comparing a count with 1. |
 | [`number_as_text_in_localized_string`](docs/rules/number_as_text_in_localized_string.md) | A localized string interpolates a number already turned into text. |
@@ -53,7 +57,7 @@ Add the plugin to a Swift package:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/tiepvuvan/LintablePlugins", from: "0.4.0"),
+    .package(url: "https://github.com/tiepvuvan/LintablePlugins", from: "0.5.0"),
 ],
 targets: [
     .target(

@@ -6,6 +6,23 @@ All notable changes are listed here. The format follows
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-07
+
+### Added
+
+- Architecture rules for models and view models (`ObservableObject`, `@Observable`,
+  `*Model`, `*ViewModel` types and their extensions, excluding UI/SwiftUI types such as
+  `View`, `ViewModifier`, `DynamicProperty`, `UIViewController`, `UIView`, and
+  `*Representable`). New rule category: Architecture.
+  - `no_model_task`: disallows unstructured `Task` creation (`Task { ... }`,
+    `Task.init(...)`, `Task.detached(...)`) and stored `Task` properties inside models
+    and view models; async work should be exposed as `async` methods driven by
+    structured concurrency (such as SwiftUI `.task` / `.task(id:)`).
+  - `no_model_with_animation`: disallows `withAnimation(...)` calls inside models and
+    view models so animation stays in the view layer.
+  - `no_model_swiftui_import`: disallows `import SwiftUI` in files declaring models or
+    view models that contain no UI/SwiftUI type declarations.
+
 ## 0.4.0 - 2026-11-21
 
 ### Added

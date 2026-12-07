@@ -16,7 +16,7 @@ public struct TypeContext: Sendable, Hashable {
     public let accessLevel: AccessLevel?
     public let node: Syntax
 
-    init?(_ node: Syntax) {
+    public init?(_ node: Syntax) {
         let kind: Kind
         let name: String
         let inheritance: InheritanceClauseSyntax?

@@ -8,6 +8,9 @@ public enum BuiltInRules: RulePack {
         HardcodedUITextRule.self,
         LayoutLifecycleRule.self,
         LocalizedConcatenationRule.self,
+        NoModelSwiftUIImportRule.self,
+        NoModelTaskRule.self,
+        NoModelWithAnimationRule.self,
         NumberAsTextInLocalizedStringRule.self,
         UnlabeledImageButtonRule.self,
     ]
